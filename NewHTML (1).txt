@@ -1,0 +1,33 @@
+<p><!DOCTYPE html> <html lang=&quot;id&quot;> <head>  <meta charset=&quot;UTF-8&quot; />  <meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; />  <title>Celengan Digital</title>  <style>  body {  font-family: Arial, sans-serif;  background: #f2f2f2;  display: flex;  justify-content: center;  align-items: center;  height: 100vh;  }  .box {  background: white;  padding: 20px;  border-radius: 10px;  width: 320px;  text-align: center;  box-shadow: 0 4px 10px rgba(0,0,0,0.1);  }  h2 { margin-bottom: 10px; }  input {  width: 100%;  padding: 8px;  margin: 5px 0;  }  button {  width: 100%;  padding: 10px;  margin-top: 5px;  border: none;  border-radius: 5px;  cursor: pointer;  }  .tambah { background: #4CAF50; color: white; }  .kurang { background: #f44336; color: white; }  .reset { background: #555; color: white; }  .target { background: #2196F3; color: white; }  .saldo {  font-size: 18px;  margin: 10px 0;  font-weight: bold;  }  .progress {  background: #ddd;  border-radius: 10px;  overflow: hidden;  height: 20px;  margin-top: 10px;  }  .progress-bar {  height: 100%;  width: 0%;  background: #4CAF50;  transition: width 0.3s;  }  .info {  font-size: 14px;  margin-top: 5px;  }  </style> </head> <body>  <div class=&quot;box&quot;>  <h2>Celengan Digital</h2></p>
+
+<p> <div class=&quot;saldo&quot;>Saldo: Rp <span id=&quot;saldo&quot;>0</span></div>  <div class=&quot;info&quot;>Target: Rp <span id=&quot;targetText&quot;>0</span></div></p>
+
+<p> <div class=&quot;progress&quot;>  <div class=&quot;progress-bar&quot; id=&quot;progressBar&quot;></div>  </div></p>
+
+<p> <input type=&quot;number&quot; id=&quot;jumlah&quot; placeholder=&quot;Masukkan jumlah&quot; />  <input type=&quot;number&quot; id=&quot;target&quot; placeholder=&quot;Set target tabungan&quot; /></p>
+
+<p> <button class=&quot;tambah&quot; onclick=&quot;tambah()&quot;>Tambah Tabungan</button>  <button class=&quot;kurang&quot; onclick=&quot;kurang()&quot;>Ambil Tabungan</button>  <button class=&quot;target&quot; onclick=&quot;setTarget()&quot;>Simpan Target</button>  <button class=&quot;reset&quot; onclick=&quot;resetSaldo()&quot;>Reset</button>  </div></p>
+
+<p> <script>  let saldo = localStorage.getItem(&quot;saldo&quot;)  ? parseInt(localStorage.getItem(&quot;saldo&quot;))  : 0;</p>
+
+<p> let target = localStorage.getItem(&quot;target&quot;)  ? parseInt(localStorage.getItem(&quot;target&quot;))  : 0;</p>
+
+<p> const saldoEl = document.getElementById(&quot;saldo&quot;);  const targetEl = document.getElementById(&quot;targetText&quot;);  const progressBar = document.getElementById(&quot;progressBar&quot;);</p>
+
+<p> function updateUI() {  saldoEl.innerText = saldo;  targetEl.innerText = target;</p>
+
+<p> if (target > 0) {  let persen = Math.min((saldo / target) * 100, 100);  progressBar.style.width = persen + &quot;%&quot;;</p>
+
+<p> if (saldo >= target) {  alert(&quot;&#55356;&#57225; Selamat! Target tabungan tercapai &#55356;&#57225;&quot;);  }  } else {  progressBar.style.width = &quot;0%&quot;;  }  }</p>
+
+<p> function tambah() {  let jumlah = parseInt(document.getElementById(&quot;jumlah&quot;).value);  if (isNaN(jumlah) || jumlah <= 0) return alert(&quot;Masukkan angka yang benar&quot;);  saldo += jumlah;  simpan();  }</p>
+
+<p> function kurang() {  let jumlah = parseInt(document.getElementById(&quot;jumlah&quot;).value);  if (isNaN(jumlah) || jumlah <= 0) return alert(&quot;Masukkan angka yang benar&quot;);  if (jumlah > saldo) return alert(&quot;Saldo tidak cukup&quot;);  saldo -= jumlah;  simpan();  }</p>
+
+<p> function setTarget() {  let t = parseInt(document.getElementById(&quot;target&quot;).value);  if (isNaN(t) || t <= 0) return alert(&quot;Target harus lebih dari 0&quot;);  target = t;  localStorage.setItem(&quot;target&quot;, target);  updateUI();  document.getElementById(&quot;target&quot;).value = &quot;&quot;;  }</p>
+
+<p> function resetSaldo() {  if (confirm(&quot;Yakin mau reset saldo &amp; target?&quot;)) {  saldo = 0;  target = 0;  localStorage.clear();  updateUI();  }  }</p>
+
+<p> function simpan() {  localStorage.setItem(&quot;saldo&quot;, saldo);  updateUI();  document.getElementById(&quot;jumlah&quot;).value = &quot;&quot;;  }</p>
+
+<p> updateUI();  </script> </body> </html></p>
